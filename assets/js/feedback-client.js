@@ -32,7 +32,7 @@ async function fetchWithTimeout(url, init, timeoutMs = 12000) {
     return await fetch(url, { ...init, signal: controller.signal });
   } catch (error) {
     if (error && error.name === "AbortError") {
-      throw new Error("응답이 늦어지고 있어요. 잠시 후 게시판을 확인해 주세요.");
+      throw new Error("서버 응답 시간이 초과되었습니다. 잠시 후 다시 시도해 주세요.");
     }
     throw error;
   } finally {
@@ -43,12 +43,12 @@ async function fetchWithTimeout(url, init, timeoutMs = 12000) {
 async function responseJson(res) {
   let data = {};
   try { data = await res.json(); } catch { /* generic failure below */ }
-  if (!res.ok) throw new Error(data.error || "게시판에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.");
+  if (!res.ok) throw new Error(data.error || "서버 요청에 실패했습니다.");
   return data;
 }
 
 export async function feedbackApi(action, { params = {}, body = null, token = null } = {}) {
-  if (!feedbackReady) throw new Error("의견 게시판을 준비하고 있어요. 잠시 후 다시 열어 주세요.");
+  if (!feedbackReady) throw new Error("의견 게시판 연결을 준비하고 있습니다.");
   const url = new URL(FEEDBACK_CONFIG.functionUrl);
   url.searchParams.set("action", action);
   for (const [key, value] of Object.entries(params)) url.searchParams.set(key, String(value));
@@ -66,7 +66,7 @@ export async function feedbackApi(action, { params = {}, body = null, token = nu
 }
 
 export async function teacherLogin(email, password) {
-  if (!feedbackReady) throw new Error("의견 게시판을 준비하고 있어요. 잠시 후 다시 열어 주세요.");
+  if (!feedbackReady) throw new Error("의견 게시판 연결을 준비하고 있습니다.");
   const response = await fetchWithTimeout(FEEDBACK_CONFIG.supabaseUrl + "/auth/v1/token?grant_type=password", {
     method: "POST",
     headers: {

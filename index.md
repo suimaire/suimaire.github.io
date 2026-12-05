@@ -52,12 +52,12 @@ og_image_alt: HAFS BIOLOGY LAB
       <p class="home-intro__credit">{{ site.author_credit | escape }}</p>
       <h1 id="portal-title">생명과학 수업 자료실</h1>
       <p class="home-intro__lead">
-        수업에서 쓰는 시뮬레이션, 3D 분자 모형, 학습지를 모았어요.
-        아래에서 수업을 골라 보세요.
+        수업 시간에 쓰는 시뮬레이션, 3D 분자 모델, 학습지를 수업별로 모아 두었습니다.
+        지금 듣고 있는 수업을 고르면 바로 시작할 수 있어요.
       </p>
       <p class="home-intro__hint">
-        프로그램을 설치하지 않아도 브라우저에서 바로 열 수 있어요.
-        생물정보학 실습에서는 Google Colab을 사용해요.
+        모두 웹 브라우저에서 열리며 따로 설치할 프로그램은 없습니다.
+        생물정보학 실습만 Google Colab을 사용합니다.
       </p>
     </div>
     {% include home/population-figure.html %}
@@ -66,7 +66,7 @@ og_image_alt: HAFS BIOLOGY LAB
   <nav class="home-picker" aria-labelledby="home-picker-title">
     <div class="home-picker__head">
       <p class="home-picker__title" id="home-picker-title">어느 수업 자료를 찾나요?</p>
-      <p class="home-picker__help"><strong>B4</strong>처럼 수업에서 들은 번호로 찾아도 돼요.</p>
+      <p class="home-picker__help">수업 시간에 들은 번호(예: <strong>B4</strong>)를 찾아 열어도 됩니다.</p>
     </div>
     <ul class="home-picker__list">
       <li>
@@ -97,7 +97,7 @@ og_image_alt: HAFS BIOLOGY LAB
         <a class="home-picker__item course--gene" href="#gene-editing">
           <span class="home-picker__letter" aria-hidden="true">D</span>
           <span class="home-picker__course">생명공학기술</span>
-          <span class="home-picker__topic">유전자 편집과 생물안전성</span>
+          <span class="home-picker__topic">유전자 편집과 생물안정성</span>
           <span class="home-picker__count"><b>D1</b> | 시뮬레이션&nbsp;1개</span>
         </a>
       </li>
@@ -109,7 +109,7 @@ og_image_alt: HAFS BIOLOGY LAB
       <h2 id="feedback-home-title">학생 의견 게시판</h2>
       <a class="feedback-home__link" href="{{ '/feedback/' | relative_url }}">전체 의견 보기 →</a>
     </div>
-    <p class="feedback-home__help" data-feedback-intro>궁금한 점이나 고치면 좋을 점을 알려 주세요. 글을 올리면 바로 공개됩니다.</p>
+    <p class="feedback-home__help" data-feedback-intro>수업 자료의 오류, 질문, 개선 아이디어를 자유롭게 공유해 주세요. 작성한 글은 즉시 공개됩니다.</p>
     <ul class="feedback-list" data-feedback-recent aria-label="최근 학생 의견"></ul>
     <div class="feedback-home__actions">
       <button class="feedback-button feedback-button--primary" type="button" data-feedback-compose>＋ 의견 남기기</button>
@@ -123,7 +123,7 @@ og_image_alt: HAFS BIOLOGY LAB
         <p class="course__tab"><span class="course__letter">A</span>통합과학2</p>
         <h2 id="ecosystem-module-title">생태계 - 개체군 모델링</h2>
         <p class="course__note">
-          서로 다른 모형 2개로 생태계의 변화를 살펴보세요. 그래프에서 찾은 관계를 학습지에 적어 보세요.
+          서로 다른 두 모형으로 생태계의 변화를 관찰하고, 그래프에 나타난 관계를 학습지에서 해석합니다.
         </p>
       </div>
 
@@ -131,7 +131,7 @@ og_image_alt: HAFS BIOLOGY LAB
         <p class="res__kind">{% include home/icon.html name="worksheet" %}학습지 (약 20분) <span class="res__flag">여기서 시작</span></p>
         <h3 class="res__title"><span class="res__code">A1</span> <a href="{{ '/predator-prey-worksheet/' | relative_url }}">포식자와 피식자, 누가 먼저 변할까?</a></h3>
         <p class="res__desc">
-          어느 개체군이 먼저 변할까요? 그래프에서 변화의 순서와 시간 지연을 읽고 그 이유를 설명해 보세요.
+          두 시뮬레이션에서 관찰한 개체군 변화의 순서와 시간 지연을 그래프로 해석하고 하나의 설명으로 연결합니다.
         </p>
         <span class="res__go" aria-hidden="true">학습지 시작하기 <span class="arrow">→</span></span>
       </div>
@@ -142,7 +142,7 @@ og_image_alt: HAFS BIOLOGY LAB
           <p class="res__kind">{% include home/icon.html name="graph" %}개체군 동역학 시뮬레이션</p>
           <h3 class="res__title"><span class="res__code">A2</span> <a href="{{ '/predator-prey-simulation/' | relative_url }}">포식자-피식자 동역학 실험실</a></h3>
           <p class="res__desc">
-            포식자와 피식자 개체군의 크기가 시간에 따라 어떻게 달라지는지 그래프에서 비교해 보세요.
+            개별 개체가 아니라 포식자와 피식자 개체군 전체의 시간에 따른 변화와 시간 지연을 그래프로 탐구합니다.
           </p>
           <span class="res__go" aria-hidden="true">시뮬레이션 열기 <span class="arrow">→</span></span>
         </li>
@@ -150,7 +150,7 @@ og_image_alt: HAFS BIOLOGY LAB
           <p class="res__kind">{% include home/icon.html name="graph" %}개체 기반 시뮬레이션</p>
           <h3 class="res__title"><span class="res__code">A3</span> <a href="{{ '/predator-prey-simulation-2/' | relative_url }}">토끼와 늑대 숲 생태계</a></h3>
           <p class="res__desc">
-            토끼와 늑대의 이동, 먹이, 번식 조건을 바꿔 보세요. 개체의 행동이 모이면 숲은 어떻게 달라질까요?
+            개별 토끼와 늑대의 이동, 먹이, 번식 조건을 조절하고, 그 행동이 모여 전체 생태계 변화를 만드는 과정을 관찰합니다.
           </p>
           <span class="res__go" aria-hidden="true">시뮬레이션 열기 <span class="arrow">→</span></span>
         </li>
@@ -162,7 +162,7 @@ og_image_alt: HAFS BIOLOGY LAB
         <p class="course__tab"><span class="course__letter">B</span>2026 HAFS Elective Track / Basic Biochemistry</p>
         <h2 id="molecular-module-title">분자 - 생화학 탐구</h2>
         <p class="course__note">
-          분자를 돌려 보고 반응 조건도 바꿔 보세요. 분자의 구조와 화학적 성질이 다른 분자와의 상호작용에 어떤 영향을 줄까요?
+          생체분자의 구조와 화학적 성질을 3D 모델, 그래프, 시뮬레이션으로 직접 조작하며 분자 간 상호작용과 생화학적 기전을 탐구하는 수업자료입니다.
         </p>
       </div>
 
@@ -200,7 +200,7 @@ og_image_alt: HAFS BIOLOGY LAB
         <p class="course__tab"><span class="course__letter">C</span>2025 HSHS 생물정보학 특강</p>
         <h2 id="bioinformatics-module-title">생물정보학 - 데이터</h2>
         <p class="course__note">
-          공개 데이터와 분석 도구로 생명과학의 질문에 답해 보세요.
+          공개 생명과학 데이터와 분석 도구를 활용해 생명 현상을 탐구하는 수업자료입니다.
         </p>
       </div>
 
@@ -209,7 +209,7 @@ og_image_alt: HAFS BIOLOGY LAB
           <p class="res__kind">{% include home/icon.html name="book" %}5일 과정 강좌</p>
           <h3 class="res__title"><span class="res__code">C1</span> <a href="{{ '/bioinformatics/' | relative_url }}">생물정보학 기초</a></h3>
           <p class="res__desc">
-            Biopython으로 공개 데이터를 읽고 서열, 단백질 구조, 유전 평형, 변이를 살펴보세요.
+            Biopython과 공개 생명과학 데이터를 활용해 서열, 단백질 구조, 유전 평형과 변이를 탐구합니다.
           </p>
           <p class="res__tags">Google Colab 활용, 탐구 활동 중심</p>
           <span class="res__go" aria-hidden="true">강좌 안내 보기 <span class="arrow">→</span></span>
@@ -218,7 +218,7 @@ og_image_alt: HAFS BIOLOGY LAB
           <p class="res__kind">{% include home/icon.html name="worksheet" %}웹 학습지</p>
           <h3 class="res__title"><span class="res__code">C2</span> <a href="{{ '/bioinformatics/pcr-primer-design/' | relative_url }}">PCR과 프라이머 디자인</a></h3>
           <p class="res__desc">
-            PCR 산물에 대한 내 예측과 프라이머의 적합성을 판단한 근거를 학습지에 정리해 보세요.
+            프라이머의 결합 위치와 방향을 바꾸며 PCR 산물을 예측하고, 설계한 프라이머의 적합성을 검토합니다.
           </p>
           <span class="res__go" aria-hidden="true">학습지 열기 <span class="arrow">→</span></span>
         </li>
@@ -229,14 +229,14 @@ og_image_alt: HAFS BIOLOGY LAB
       <div class="course__head">
         <p class="course__tab"><span class="course__letter">D</span>유전자 편집과 생물안전성</p>
         <h2 id="gene-editing-module-title">유전자 편집과 생물안전성</h2>
-        <p class="course__note">달라진 유전정보가 자손에게 어떻게 전달되는지 살펴보세요. LMO의 환경 위해성을 평가하려면 어떤 근거가 더 필요할까요?</p>
+        <p class="course__note">유전자 편집으로 변화된 유전정보가 자손에게 전달되는 과정을 관찰하고, LMO의 환경 방출에 필요한 과학적 평가를 생각해 봅니다.</p>
       </div>
 
       <ul class="res-grid">
         <li class="res" id="D1">
           <p class="res__kind">{% include home/icon.html name="graph" %}인터랙티브 유전 시뮬레이터</p>
           <h3 class="res__title"><span class="res__code">D1</span> <a href="{{ '/gene-drive-simulator/' | relative_url }}">유전자 드라이브는 어떻게 퍼질까?</a></h3>
-          <p class="res__desc">멘델 유전과 유전자 드라이브에서 세대별 유전자형 구성이 어떻게 달라지는지 비교해 보세요.</p>
+          <p class="res__desc">호밍 효율을 조절해 멘델 유전과 유전자 드라이브를 비교하고, 세대별 자손의 유전자형 구성 변화를 관찰합니다.</p>
           <span class="res__go" aria-hidden="true">시뮬레이션 열기 <span class="arrow">→</span></span>
         </li>
       </ul>
@@ -245,4 +245,4 @@ og_image_alt: HAFS BIOLOGY LAB
   </div>
 </div>
 
-<script type="module" src="{{ '/assets/js/feedback.js' | relative_url }}?v={{ site.github.build_revision }}"></script>
+<script type="module" src="{{ '/assets/js/feedback.js' | relative_url }}"></script>

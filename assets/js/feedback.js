@@ -70,7 +70,7 @@ function initCompose() {
   dialog.innerHTML = [
     '<form class="feedback-form" novalidate>',
     '<div class="feedback-dialog__top"><h2>의견 남기기</h2><button type="button" data-close class="feedback-close" aria-label="닫기">×</button></div>',
-    '<p class="feedback-help">글을 올리면 누구나 바로 읽을 수 있습니다. 개인정보나 다른 사람의 실명은 쓰지 마세요.</p>',
+    '<p class="feedback-help">게시글은 제출 즉시 전체 공개됩니다. 개인정보와 타인의 실명은 게시하지 마세요.</p>',
     '<fieldset class="feedback-fieldset"><legend>작성자 표시</legend>',
     '<label><input type="radio" name="identity" value="anonymous" checked> 익명</label>',
     '<label><input type="radio" name="identity" value="named"> 이름 또는 닉네임</label></fieldset>',
@@ -81,12 +81,12 @@ function initCompose() {
     '</select></label><label class="feedback-field">관련 자료 번호 (선택)<input name="resource" maxlength="3" placeholder="예: A3 또는 B4"></label></div>',
     '<label class="feedback-field">제목<input name="title" required minlength="2" maxlength="80" placeholder="어떤 의견인가요?"></label>',
     '<label class="feedback-field">내용<textarea name="body" required minlength="5" maxlength="1500" rows="6" placeholder="의견을 구체적으로 적어 주세요."></textarea></label>',
-    '<label class="feedback-field">게시글 비밀번호<input name="password" type="password" required minlength="6" maxlength="64" autocomplete="new-password" placeholder="내 글을 지울 때 필요해요."></label>',
-    '<p class="feedback-help">서버에는 비밀번호를 해시 값으로 바꿔 저장해요. 비밀번호를 잊으면 직접 글을 지울 수 없어요.</p>',
+    '<label class="feedback-field">게시글 비밀번호<input name="password" type="password" required minlength="6" maxlength="64" autocomplete="new-password" placeholder="나중에 글을 삭제할 때 필요합니다."></label>',
+    '<p class="feedback-help">비밀번호는 서버에서 해시하여 저장합니다. 분실하면 본인이 직접 삭제할 수 없습니다.</p>',
     '<label class="feedback-trap" aria-hidden="true">웹사이트<input name="website" tabindex="-1" autocomplete="off"></label>',
     '<p class="feedback-notice" role="status" aria-live="polite" data-notice hidden></p>',
     '<div class="feedback-actions"><button type="button" data-close class="feedback-button feedback-button--secondary">취소</button>',
-    '<button type="submit" class="feedback-button feedback-button--primary">공개로 올리기</button></div>',
+    '<button type="submit" class="feedback-button feedback-button--primary">작성 즉시 공개</button></div>',
     '</form>',
   ].join("");
   const form = dialog.querySelector("form");
@@ -103,7 +103,7 @@ function initCompose() {
 
   showDialog(dialog);
   if (!feedbackReady) {
-    showNotice(notice, "게시판을 준비하고 있어요. 잠시 후 다시 열어 주세요.", true);
+    showNotice(notice, "게시판 서버 연결을 준비하고 있습니다.", true);
     form.querySelector('[type="submit"]').disabled = true;
     return;
   }
@@ -124,7 +124,7 @@ function initCompose() {
       return showNotice(notice, "게시글 비밀번호는 6~64자로 입력해 주세요.", true);
     const submit = form.querySelector('[type="submit"]');
     submit.disabled = true;
-    showNotice(notice, "글을 올리고 있어요.");
+    showNotice(notice, "게시글을 등록하고 있습니다.");
     try {
       const result = await feedbackApi("create", { body: {
         category: form.elements.namedItem("category").value,
@@ -164,7 +164,7 @@ async function openDetail(id) {
   ].join("");
   showDialog(dialog);
   const notice = dialog.querySelector("[data-notice]");
-  showNotice(notice, "글을 불러오고 있어요.");
+  showNotice(notice, "게시글을 불러오고 있습니다.");
   try {
     const { post } = await feedbackApi("detail", { params: { id } });
     dialog.querySelector("[data-title]").textContent = post.title;
@@ -193,7 +193,7 @@ function openReport(id) {
     '<label class="feedback-field">신고 사유<select name="reason">',
     '<option value="spam">광고 또는 도배</option><option value="abuse">비방 또는 부적절한 표현</option>',
     '<option value="privacy">개인정보 노출</option><option value="other">기타</option></select></label>',
-    '<p class="feedback-help">신고한 글은 관리자가 확인해요. 신고만으로 글이 지워지지는 않아요.</p>',
+    '<p class="feedback-help">신고가 접수되면 관리자가 확인합니다. 자동으로 삭제되지는 않습니다.</p>',
     '<label class="feedback-trap" aria-hidden="true">웹사이트<input name="website" tabindex="-1" autocomplete="off"></label>',
     '<p data-notice class="feedback-notice" role="status" hidden></p>',
     '<div class="feedback-actions"><button type="button" data-close class="feedback-button feedback-button--secondary">취소</button>',
@@ -211,7 +211,7 @@ function openReport(id) {
         website: dialog.querySelector('[name="website"]').value,
         client_id: feedbackClientId(),
       } });
-      showNotice(notice, "신고를 보냈어요.");
+      showNotice(notice, "신고가 접수되었습니다.");
       button.textContent = "신고 완료";
     } catch (error) {
       showNotice(notice, error.message, true);
@@ -224,7 +224,7 @@ function openDelete(id, parentDialog) {
   dialog.innerHTML = [
     '<form class="feedback-form"><div class="feedback-dialog__top"><h2>내 글 삭제</h2>',
     '<button type="button" data-close class="feedback-close" aria-label="닫기">×</button></div>',
-    '<p class="feedback-help">글을 지우면 선생님의 답변도 함께 사라집니다. 지운 글과 답변은 복구할 수 없습니다.</p>',
+    '<p class="feedback-help">게시글과 선생님 답변이 함께 삭제되며 복구할 수 없습니다.</p>',
     '<label class="feedback-field">작성할 때 설정한 비밀번호<input type="password" name="password" required minlength="6" maxlength="64"></label>',
     '<p data-notice class="feedback-notice" role="status" hidden></p>',
     '<div class="feedback-actions"><button type="button" data-close class="feedback-button feedback-button--secondary">취소</button>',
@@ -255,15 +255,15 @@ async function refreshHome() {
   if (!home) return;
   const list = home.querySelector("[data-feedback-recent]");
   list.replaceChildren();
-  if (!feedbackReady) return list.append(element("li", "feedback-empty", "게시판을 준비하고 있어요."));
+  if (!feedbackReady) return list.append(element("li", "feedback-empty", "게시판 연결을 준비 중입니다."));
   try {
     const { posts } = await feedbackApi("list", { params: { offset: 0 } });
     const recent = posts.slice(0, 2);
     if (!recent.length) list.append(element("li", "feedback-empty",
-      feedbackPostingEnabled ? "첫 의견을 남겨 주세요." : "아직 올라온 의견이 없어요."));
+      feedbackPostingEnabled ? "첫 의견을 남겨 주세요." : "아직 게시된 의견이 없습니다."));
     else list.append(...recent.map(post => postCard(post, true)));
   } catch {
-    list.append(element("li", "feedback-empty", "의견을 불러오지 못했어요. 잠시 후 새로고침해 주세요."));
+    list.append(element("li", "feedback-empty", "의견을 불러오지 못했습니다."));
   }
 }
 let boardOffset = 0;
@@ -274,7 +274,7 @@ async function refreshBoard(append = false) {
   const notice = board.querySelector("[data-feedback-notice]");
   if (!append) { boardOffset = 0; list.replaceChildren(); }
   if (!feedbackReady) {
-    showNotice(notice, "게시판을 준비하고 있어요. 잠시 후 다시 열어 주세요.", true);
+    showNotice(notice, "게시판 서버 연결을 준비하고 있습니다.", true);
     more.hidden = true;
     return;
   }
@@ -283,7 +283,7 @@ async function refreshBoard(append = false) {
   try {
     const { posts, has_more } = await feedbackApi("list", { params: { offset: boardOffset } });
     if (!append && !posts.length) list.append(element("li", "feedback-empty",
-      feedbackPostingEnabled ? "아직 의견이 없어요. 첫 의견을 남겨 보세요." : "아직 공개된 의견이 없어요."));
+      feedbackPostingEnabled ? "아직 등록된 의견이 없습니다. 첫 의견을 남겨 주세요." : "현재 공개된 의견이 없습니다."));
     list.append(...posts.map(post => postCard(post)));
     boardOffset += posts.length;
     more.hidden = !has_more;
@@ -303,12 +303,12 @@ if (home || board) {
     }
     button.disabled = true;
     button.textContent = "의견 작성 준비 중";
-    button.title = "안전 점검이 끝나면 의견을 남길 수 있어요.";
+    button.title = "안전 점검이 끝나면 작성 기능을 시작합니다.";
   });
   document.querySelectorAll("[data-feedback-intro]").forEach(node => {
     node.textContent = feedbackPostingEnabled
-      ? "궁금한 점이나 고치면 좋을 점을 알려 주세요. 글을 올리면 바로 공개됩니다."
-      : "공개된 의견은 지금 읽을 수 있어요. 안전 점검이 끝나면 글을 쓸 수 있어요.";
+      ? "수업 자료의 오류, 질문, 개선 아이디어를 자유롭게 공유해 주세요. 작성한 글은 즉시 공개됩니다."
+      : "의견 게시판을 준비 중입니다. 공개된 의견은 읽을 수 있으며 글쓰기 기능은 안전 점검 후 열립니다.";
   });
   if (home) refreshHome();
   if (board) {

@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {parseRecord,STORAGE_KEY} from '../assets/js/pcr-records.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('course and portal remove learning durations without changing activity anchors',()=>{
- const html=read('bioinformatics/pcr-primer-design.html'),portal=read('index.md').match(/<li class="res" id="C2">[\s\S]*?<a[^>]+>PCR과 프라이머 디자인[\s\S]*?<\/li>/)[0];
+ const html=read('bioinformatics/pcr-primer-design.html'),portal=read('index.md').match(/<li class="portal-resource">\s*<h3><a[^>]+>PCR과 프라이머 디자인[\s\S]*?<\/li>/)[0];
  assert.doesNotMatch(html+portal,/(?:약\s*)?\d+분|80분 수업용/);
  for(let i=0;i<8;i++)assert.equal((html.match(new RegExp(`id="activity-0${i}"`,'g'))||[]).length,1);
  assert.match(html,/id="rna-extension"[^>]*><summary>확장 활동/);

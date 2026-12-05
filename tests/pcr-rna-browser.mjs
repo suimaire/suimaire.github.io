@@ -173,7 +173,7 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
     // Reject malformed optional state without losing the current record.
     const previous = await saved(); const invalid = structuredClone(previous); invalid.rnaExtension.transcriptTarget = 'exon99';
     await open('#record-menu'); await page.locator('#import-record').setInputFiles({ name: 'invalid-rna.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(invalid)) });
-    await page.waitForFunction(() => document.querySelector('#save-status').textContent.includes('기록 파일을 열지 못했어요'));
+    await page.waitForFunction(() => document.querySelector('#save-status').textContent.includes('불러오기 실패'));
     check(JSON.stringify(await saved()) === JSON.stringify(previous), 'invalid RNA import keeps current record');
     await page.emulateMedia({ reducedMotion: 'reduce' }); await section('strategy');
     check(await page.locator('#rna-strategy svg').first().evaluate(e => getComputedStyle(e).animationName) === 'none', 'reduced motion');

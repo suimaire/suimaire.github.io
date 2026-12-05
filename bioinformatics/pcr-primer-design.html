@@ -8,15 +8,15 @@ nav_exclude: true
 has_toc: false
 ---
 <header class="pcr-header">
-  <a class="pcr-back" href="{{ '/' | relative_url }}#bioinformatics">← 수업 자료실</a>
+  <a class="pcr-back" href="{{ '/' | relative_url }}#bioinformatics">← HAFS Biology Lab 포털</a>
   <div class="pcr-heading-row">
     <p class="pcr-eyebrow">C2 | 생물정보학</p>
     <div class="pcr-document-menus" role="group" aria-label="학습지 도구">
       <details id="record-menu" class="pcr-menu"><summary>기록</summary><div class="pcr-menu-body">
-        <button type="button" id="export-record">기록 파일 저장</button>
-        <label class="pcr-file" for="import-record">기록 파일 열기 <input type="file" id="import-record" accept="application/json,.json"></label>
-        <button type="button" id="reset-record">이 학습지 기록 지우기</button>
-        <p class="pcr-small">이 브라우저에 자동으로 저장해요. 다른 기기에서도 이어서 풀려면 기록 파일(JSON)을 저장해 주세요.</p>
+        <button type="button" id="export-record">JSON 내보내기</button>
+        <label class="pcr-file" for="import-record">JSON 불러오기 <input type="file" id="import-record" accept="application/json,.json"></label>
+        <button type="button" id="reset-record">기록 초기화</button>
+        <p class="pcr-small">이 브라우저에 자동 저장됩니다. 중요한 기록은 JSON으로 보관하세요.</p>
       </div></details>
       <details id="print-menu" class="pcr-menu"><summary>인쇄</summary><div class="pcr-menu-body">
         <button type="button" id="print-filled">작성본 인쇄</button>
@@ -25,15 +25,15 @@ has_toc: false
     </div>
   </div>
   <h1>PCR과 프라이머 디자인</h1>
-  <p class="pcr-subtitle">어디부터 어디까지 복제될까요?</p>
-  <p>중합효소 연쇄 반응(PCR)으로 DNA 시료 2개를 구별할 프라이머를 설계해 보세요.<br class="pcr-desktop-break"> 예상 산물과 실험 증거를 비교해 설계를 다시 검토해 보세요.</p>
+  <p class="pcr-subtitle">어디부터 어디까지 복제할 것인가</p>
+  <p>중합효소 연쇄 반응(PCR)으로 두 DNA 시료를 구별할 primer를 설계하고,<br class="pcr-desktop-break"> 예상 산물과 실험 증거를 비교하며 설계를 수정합니다.</p>
   <ol class="pcr-guide" aria-label="학습지 진행 방법">
-    <li><strong>순서대로</strong>활동 00에서 시작해 07까지 차례로 풀어 보세요.</li>
-    <li><strong>관찰하고 답하기</strong>그림을 움직여 보고 <span class="pcr-q-mark" aria-hidden="true">Q</span> 표시가 있는 질문에 답을 써 보세요.</li>
-    <li><strong>인쇄하고 보관하기</strong>답을 다 쓰면 ‘인쇄’에서 출력하거나 ‘기록’에서 파일로 저장해 주세요.</li>
+    <li><strong>순서대로</strong>활동 00부터 07까지 차례로 진행합니다.</li>
+    <li><strong>조작하고 적기</strong>그림을 직접 움직여 보고, <span class="pcr-q-mark" aria-hidden="true">Q</span> 표시가 붙은 질문에 답을 적습니다.</li>
+    <li><strong>제출과 보관</strong>마친 뒤 오른쪽 위 ‘인쇄’로 작성본을 출력하거나 ‘기록’에서 JSON 파일로 보관합니다.</li>
   </ol>
-  <p id="save-status" role="status">기록 도구를 열고 있어요. 이 안내가 계속 보이면 자동 저장과 계산을 쓸 수 없어요. 브라우저에서 학습지를 인쇄해 답을 적어 주세요.</p>
-  <noscript><p class="pcr-notice">계산하거나 기록을 저장하려면 브라우저에서 JavaScript를 켜 주세요. 켜지 않아도 질문과 자료를 읽거나 학습지를 인쇄할 수 있어요.</p></noscript>
+  <p id="save-status" role="status">기록 도구를 준비하고 있습니다. 이 안내가 계속 보이면 자동 저장과 계산을 사용할 수 없습니다. 기본 문항을 읽고 종이에 기록하거나 브라우저 인쇄를 사용하세요.</p>
+  <noscript><p class="pcr-notice">JavaScript가 꺼져 있습니다. 아래의 질문과 자료를 읽을 수 있지만 계산, 자동 저장, JSON 내보내기는 동작하지 않습니다. 답안은 종이에 쓰고 브라우저의 인쇄 기능을 이용하세요.</p></noscript>
 </header>
 <div class="pcr-document">
   <aside class="pcr-sidebar">
@@ -252,7 +252,7 @@ has_toc: false
             <p class="pcr-small">A/C/G/T, 최대 100 nt까지 계산합니다. 직접 입력하면 해당 primer의 선택 좌표 대신 실제 결합 위치를 찾습니다. FASTA, N, 5′ 꼬리, 불일치와 원형 DNA는 지원하지 않습니다.</p>
             <button type="button" id="analyze-design">현재 서열 다시 계산</button>
           </details>
-          <details><summary>A, B, C 전체 인공 서열</summary><div id="template-sequences">서열 자료를 불러오고 있어요. 계산 도구 없이 진행할 때는 활동 00의 결실 모형을 사용하세요.</div></details>
+          <details><summary>A, B, C 전체 인공 서열</summary><div id="template-sequences">서열 자료를 불러오는 중입니다. 계산 도구 없이 진행할 때는 활동 00의 결실 모형을 사용하세요.</div></details>
         </div>
         <aside id="current-design" class="pcr-current-design" aria-labelledby="current-design-title">
           <h3 id="current-design-title">현재 설계</h3>
@@ -795,7 +795,7 @@ has_toc: false
     </section>
     <section id="activity-07" class="pcr-activity">
       <p class="pcr-section-label">07</p><h2>최종 설계 기록</h2>
-      <p>이전 기록을 비교해 최종 pair를 선택하고 마지막 판단을 작성하세요. ‘최종 연구 노트 보기’를 누르면 기록을 한곳에서 볼 수 있어요.</p>
+      <p>이전 기록을 비교해 최종 pair를 선택하고 마지막 판단을 작성하세요. 완성된 전체 기록은 ‘최종 연구 노트 보기’에서 읽습니다.</p>
       <noscript><p>JavaScript를 켜면 이전 활동의 기록을 자동으로 조립합니다. 종이에서는 이전 활동을 참고하여 아래 연구 질문, 선택 근거, 대조군 계획과 한계 판단을 작성하세요.</p></noscript>
       <div id="final-editor">
         <div id="final-overview">
@@ -922,7 +922,7 @@ has_toc: false
         <h3 id="rna-reflection-title">내 primer가 실제로 무엇을 측정하는가?</h3>
         <label for="rna-reflection-answer">RNA 발현 분석용 primer를 설계할 때 DNA PCR primer 설계에 비해 추가로 확인해야 하는 것은 무엇인가?</label><textarea id="rna-reflection-answer" data-rna-answer="reflection" rows="4" aria-describedby="rna-reflection-help"></textarea>
         <p id="rna-reflection-help" class="pcr-small">RNA → cDNA, gDNA contamination, exon/intron, exon-exon junction, RT(-), transcript variant를 자신의 언어로 연결해 보세요.</p>
-        <details id="rna-legacy" data-legacy-answers hidden><summary>이전 RNA 확장 기록</summary><p class="pcr-small">이전에 쓴 답이에요. 처음 불러올 때 위의 성찰란에도 복사했어요. 위에서 답을 고쳐도 이 원문은 남아요.</p><label for="rna-plan">이전 질문 / RNA 발현을 보기 위해 설계와 대조군 계획을 어떻게 바꾸겠는가?</label><textarea id="rna-plan" data-answer rows="4" readonly></textarea></details>
+        <details id="rna-legacy" data-legacy-answers hidden><summary>이전 RNA 확장 기록</summary><p class="pcr-small">이전 답안의 원문입니다. 처음 불러올 때 위 reflection에도 복사했습니다. 새 답안을 수정해도 이 원문은 보존됩니다.</p><label for="rna-plan">이전 질문 / RNA 발현을 보기 위해 설계와 대조군 계획을 어떻게 바꾸겠는가?</label><textarea id="rna-plan" data-answer rows="4" readonly></textarea></details>
         <details><summary>더 알아보기 / qPCR에서 발현량을 비교하려면?</summary><p>RT-qPCR에서는 amplification signal을 이용해 상대적 또는 절대적 정량을 수행할 수 있으며, reference gene, amplification efficiency, Cq/Ct 해석 등 추가 고려가 필요합니다.</p></details>
       </section>
       <noscript><p>각 절의 개념과 질문을 읽고 종이에 기록하세요. 단계 선택과 비교 그림은 JavaScript를 켜면 사용할 수 있습니다. 같은 exon은 두 template에 결합할 수 있고, 다른 exon pair는 gDNA에서 intron을 포함합니다. Junction primer는 연결된 exon 서열을 이용합니다. Gene X의 Transcript 1은 Exon 1–2–3–4, Transcript 2는 1–2–4, Transcript 3은 1–3–4입니다.</p></noscript>

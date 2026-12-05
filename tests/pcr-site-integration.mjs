@@ -148,7 +148,7 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
           check(calls.length === 4 && calls[3].name === 'record_page_view' && calls[3].p_page_key === '/', 'portal counted separately');
         } else {
           await page.locator('#first-placement').fill('storage unavailable');
-          check((await page.locator('#save-status').innerText()).includes('읽지 못했어요'), 'worksheet handles unavailable storage');
+          check((await page.locator('#save-status').innerText()).includes('읽을 수 없습니다'), 'worksheet handles unavailable storage');
         }
       } else {
         if (scenario !== 'module-unavailable') await page.waitForFunction(() => document.querySelector('[data-page-views]')?.hidden && document.querySelector('[data-page-views]').dataset.pageViewsMounted === '1', null, { timeout: 12000 });

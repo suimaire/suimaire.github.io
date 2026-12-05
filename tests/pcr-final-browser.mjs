@@ -137,7 +137,7 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
     check(JSON.stringify((await saved()).finalReview)===JSON.stringify(exported.finalReview),'JSON preserves entire final review');
     const before=await saved(), invalid=structuredClone(before); invalid.finalReview.selectedDesignSource='best';
     await page.locator('#import-record').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(invalid))});
-    await page.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('기록 파일을 열지 못했어요'));
+    await page.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('불러오기 실패'));
     check(JSON.stringify((await saved()).finalReview)===JSON.stringify(before.finalReview),'invalid import retains existing final');
     const long='긴 답안의 관찰과 한계를 문장으로 남긴다. '.repeat(170)+'마지막 확인 문장'; await page.locator('#final-evidence').fill(long);
     await page.evaluate(()=>{window.print=()=>window.dispatchEvent(new Event('beforeprint'));});
@@ -170,7 +170,7 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
     check(errors.length===0,JSON.stringify(errors)); results.push({engineName,width,assertions:checks-baseline}); await context.close();
   }
   const failure=await browser.newContext(), offline=await failure.newPage(); await offline.route('**/pcr-primer-fixture.json',route=>route.abort()); await offline.goto(url);
-  await offline.waitForFunction(()=>document.querySelector('#analysis-status').textContent.includes('학습 자료를 열지 못했어요'));
+  await offline.waitForFunction(()=>document.querySelector('#analysis-status').textContent.includes('로딩 실패'));
   await offline.locator('#final-question').fill('데이터 로딩 실패 시에도 작성'); check((await offline.locator('#save-status').innerText()).includes('자동 저장'),'fixture failure retains final writing');
   await offline.locator('#final-notebook-toggle').click(); check((await offline.locator('#final-notebook').innerText()).includes('데이터 로딩 실패 시에도 작성'),'fixture failure notebook'); await failure.close();
   const nojs=await browser.newContext({javaScriptEnabled:false}), staticPage=await nojs.newPage(); await staticPage.goto(url); check((await staticPage.locator('#activity-07 noscript').innerText()).includes('종이'),'no-JS paper guidance'); await staticPage.emulateMedia({media:'print'}); check(await staticPage.locator('#final-question').isVisible(),'no-JS print writing space'); await nojs.close(); await browser.close();

@@ -19,7 +19,7 @@
 
 - label: "3D 구조 탐색기"
   title: "탄수화물 3D 구조 탐색기"
-  description: "포도당의 두 아노머를 나란히 돌려 보세요. OH의 위치와 축 방향(axial), 적도 방향(equatorial) 배치를 비교해 보세요."
+  description: "포도당을 비롯한 여러 탄수화물의 입체 구조를 직접 회전하고 비교하며 아노머, axial/equatorial, 입체 이성질체의 차이를 탐구합니다."
   meta:
     - "구조 관찰 중심"
     - "탄수화물"
@@ -30,7 +30,7 @@
 
 - label: "3D 기전 애니메이션"
   title: "지질 생화학 3D 탐색기"
-  description: "세포막 안쪽과 바깥쪽의 지질을 비교해 보세요. PIP₂ 신호 전달과 지방산 β 산화는 단계별로 볼 수 있어요."
+  description: "세포막 지질의 종류와 비대칭성, PIP₂ 신호전달, 지방산 β-산화를 3D 모델과 단계별 애니메이션으로 탐구합니다."
   meta:
     - "생화학 기전 애니메이션"
     - "세포막과 지질 대사"
@@ -41,7 +41,7 @@
 
 - label: "3D 구조 탐색기"
   title: "단백질 3D 구조 탐색기"
-  description: "φ와 ψ를 바꾸며 펩타이드 평면과 원자 간 겹침을 살펴보세요. 라마찬드란 도표와 α 나선의 i→i+4 수소 결합도 볼 수 있어요."
+  description: "펩타이드 결합의 평면성과 φ/ψ 회전을 직접 조작하고, 라마찬드란 도표와 입체 겹침 표시, α-헬릭스의 i→i+4 수소 결합을 3D로 탐구합니다."
   meta:
     - "구조 형성 원리"
     - "펩타이드와 α-헬릭스"
@@ -53,13 +53,13 @@
     label: "사전 학습"
     title: "Amino Acids, by Heart."
     meta: "Structure / Name / 3-Letter / 1-Letter"
-    description: "표준 아미노산 20종의 구조식을 보고 이름과 약어를 떠올려 보세요."
+    description: "20종 표준 아미노산의 구조와 코드를 연결해 익힙니다."
     url: "https://suimaire.github.io/amino-acid-trainer/"
     cta: "학습하기"
 
 - label: "인터랙티브 실험실"
   title: "효소 촉매와 반응속도론 탐색기"
-  description: "효소는 어떻게 반응 속도를 높일까요? 에너지 그림, 탄산무수화효소의 활성 부위, Michaelis–Menten 곡선에서 단서를 찾아보세요."
+  description: "반응 에너지와 활성화 장벽을 비교하고, 탄산무수화효소의 활성 부위를 3D 구조에서 탐색하며, Michaelis–Menten 반응속도론의 변수를 직접 조절해 효소 반응의 원리를 탐구합니다."
   meta:
     - "촉매와 활성 부위"
     - "Michaelis–Menten"
@@ -70,7 +70,7 @@
 
 - label: "인터랙티브 생체에너지학"
   title: "세포호흡과 광합성의 화학삼투 탐색기"
-  description: "세포호흡과 광합성의 반응을 그림으로 살펴보세요. H⁺의 전기화학적 기울기와 ATP 합성은 어떻게 연결될까요?"
+  description: "해당과정, 아세틸-CoA 생성, TCA cycle과 광합성의 명반응과 Calvin cycle을 그래픽으로 정리하고, H⁺의 전기화학적 기울기와 ATP 합성의 연결을 직접 조작하며 탐구합니다."
   meta:
     - "세포호흡과 광합성"
     - "화학삼투와 ATP synthase"

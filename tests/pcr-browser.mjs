@@ -92,8 +92,8 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
     check(await page.locator('#prediction-forward').inputValue() === String(exported.initialPrimerPrediction.forward), 'initial prediction imported');
     check(!await page.evaluate(() => window.pcrInjected), 'import remains inert text');
     await page.locator('#import-record').setInputFiles({ name: 'invalid.json', mimeType: 'application/json', buffer: Buffer.from('{"schemaVersion":2}') });
-    await page.waitForFunction(() => document.querySelector('#save-status').textContent.includes('기록 파일을 열지 못했어요'));
-    check((await page.locator('#save-status').innerText()).includes('기록 파일을 열지 못했어요'), 'invalid import rejected');
+    await page.waitForFunction(() => document.querySelector('#save-status').textContent.includes('불러오기 실패'));
+    check((await page.locator('#save-status').innerText()).includes('불러오기 실패'), 'invalid import rejected');
     await page.evaluate(() => { window.print = () => window.dispatchEvent(new Event('beforeprint')); });
     await page.locator('#rna-extension > summary').click();
     await page.locator('#print-menu > summary').click(); await page.locator('#print-filled').click(); await page.emulateMedia({ media: 'print' });
@@ -149,7 +149,7 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
   await oldContext.close();
   const blocked = await browser.newContext(); await blocked.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('Storage blocked'); } }));
   const page = await blocked.newPage(); await page.goto(url); await page.waitForSelector('#pcr-worksheet[data-ready=true]');
-  await page.locator('#first-placement').fill('저장 차단 상태 기록'); check((await page.locator('#save-status').innerText()).includes('읽지 못했어요'), 'blocked storage notice');
+  await page.locator('#first-placement').fill('저장 차단 상태 기록'); check((await page.locator('#save-status').innerText()).includes('읽을 수 없습니다'), 'blocked storage notice');
   const d = page.waitForEvent('download'); await page.locator('#record-menu > summary').click(); await page.locator('#export-record').click(); await d; checks++; await blocked.close();
   const nojs = await browser.newContext({ javaScriptEnabled: false }); const staticPage = await nojs.newPage(); await staticPage.goto(url);
   check(await staticPage.locator('#activity-07').innerText().then(t => t.includes('최종 설계 기록')), 'no-JS readable activities');

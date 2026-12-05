@@ -193,7 +193,7 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
   check((await nojsPage.locator('#activity-04').innerText()).includes('종이에'), 'no-JS paper fallback'); await nojs.close();
   const failure = await browser.newContext(), failurePage = await failure.newPage();
   await failurePage.route('**/pcr-primer-fixture.json', route => route.abort()); await failurePage.goto(url);
-  await failurePage.waitForFunction(() => document.querySelector('#analysis-status').textContent.includes('학습 자료를 열지 못했어요'));
+  await failurePage.waitForFunction(() => document.querySelector('#analysis-status').textContent.includes('로딩 실패'));
   check((await failurePage.locator('#review-status').innerText()).includes('데이터'), 'fixture failure notice');
   await failurePage.locator('#review-unresolved').fill('로딩 실패에도 기록'); await failurePage.locator('#review-tab-off-target').click();
   check(await failurePage.locator('#compare-ab').isDisabled() && await failurePage.locator('#compare-abc').isDisabled(), 'failed fixture controls disabled');
