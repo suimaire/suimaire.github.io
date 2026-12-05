@@ -11,7 +11,7 @@ nav_exclude: true
   <div class="feedback-board__intro">
     <a class="feedback-back" href="{{ '/' | relative_url }}">← 수업 자료실로 돌아가기</a>
     <h1 id="feedback-title">학생 의견 게시판</h1>
-    <p class="feedback-board__help" data-feedback-intro>의견을 나누고 자료를 개선하는 공개 게시판입니다. 작성한 글은 즉시 공개됩니다.</p>
+    <p class="feedback-board__help" data-feedback-intro>궁금한 점이나 고치면 좋을 점을 알려 주세요. 글을 올리면 바로 공개됩니다.</p>
   </div>
   <p class="feedback-board__rules">
     작성한 의견은 승인 없이 즉시 공개됩니다. 익명으로 작성하거나 이름 또는 닉네임을 표시할 수 있지만, 이름 표시는 신원 인증을 의미하지 않습니다.
@@ -27,4 +27,4 @@ nav_exclude: true
   <p class="feedback-board__admin"><a href="{{ '/feedback/admin/' | relative_url }}">교사 관리</a></p>
 </section>
 
-<script type="module" src="{{ '/assets/js/feedback.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/feedback.js' | relative_url }}?v={{ site.github.build_revision }}"></script>

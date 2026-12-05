@@ -245,4 +245,4 @@ og_image_alt: HAFS BIOLOGY LAB
   </div>
 </div>
 
-<script type="module" src="{{ '/assets/js/feedback.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/feedback.js' | relative_url }}?v={{ site.github.build_revision }}"></script>
