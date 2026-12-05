@@ -136,7 +136,7 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
     await page.waitForFunction(()=>document.querySelector('#ext-wetLabReflection').value!=='temporary edit');
     check(JSON.stringify((await saved()).externalSearch)===JSON.stringify(exported.externalSearch),'export/import all 06 state exact');
     await open('#record-menu'); await page.locator('#import-record').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...exported,externalSearch:{...exported.externalSearch,status:'verified'}}))});
-    await page.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('불러오기 실패')); check(JSON.stringify((await saved()).externalSearch)===JSON.stringify(exported.externalSearch),'invalid import atomic');
+    await page.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('기록 파일을 열지 못했어요')); check(JSON.stringify((await saved()).externalSearch)===JSON.stringify(exported.externalSearch),'invalid import atomic');
     await page.evaluate(()=>{window.print=()=>window.dispatchEvent(new Event('beforeprint'));});
     await open('#print-menu'); await page.locator('#print-filled').click(); await page.emulateMedia({media:'print'});
     const printed=await text('#ext-print'); for(const v of ['2026-09-27','RefSeq RNA','Candidate A','Candidate B','60.2','비표적 transcript','실제 증폭 효율']) check(printed.includes(v),`filled print ${v}`);
@@ -167,7 +167,7 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
   await page.evaluate(()=>{window.print=()=>window.dispatchEvent(new Event('beforeprint'));}); await page.locator('#print-menu > summary').click(); await page.locator('#print-filled').click(); await page.emulateMedia({media:'print'});
   check((await page.locator('#ext-print').innerText()).includes('이전 검색 계획'),'legacy print retained'); await context.close();
   const failure=await browser.newContext(), offline=await failure.newPage(); await offline.route('**/pcr-primer-fixture.json',route=>route.abort()); await offline.goto(url);
-  await offline.waitForFunction(()=>document.querySelector('#analysis-status').textContent.includes('로딩 실패')); await offline.locator('#ext-route-paper').click(); await offline.locator('#ext-paper-source').fill('fixture unavailable');
+  await offline.waitForFunction(()=>document.querySelector('#analysis-status').textContent.includes('학습 자료를 열지 못했어요')); await offline.locator('#ext-route-paper').click(); await offline.locator('#ext-paper-source').fill('fixture unavailable');
   check(JSON.parse(await offline.evaluate(key=>localStorage.getItem(key),STORAGE_KEY)).externalSearch.paper.source==='fixture unavailable','fixture failure leaves external note usable'); await failure.close();
   const nojs=await browser.newContext({javaScriptEnabled:false}), staticPage=await nojs.newPage(); await staticPage.goto(url); check((await staticPage.locator('#activity-06 noscript').innerText()).includes('미실시'),'no-JS guidance'); await nojs.close(); await browser.close();
 }

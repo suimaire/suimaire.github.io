@@ -50,17 +50,17 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
       if (['malformed', 'unsupported-answer', 'invalid-coordinates', 'partial-rna'].includes(mode)) await context.addInitScript(({ key, raw }) => localStorage.setItem(key, raw), { key: STORAGE_KEY, raw: mode === 'malformed' ? '{broken' : JSON.stringify(record) });
       await page.goto(url);
       if (['no-js', 'module-failure'].includes(mode)) {
-        assert.match(await page.locator('#save-status').innerText(), /자동 저장과 계산을 사용할 수 없습니다/);
+        assert.match(await page.locator('#save-status').innerText(), /자동 저장과 계산을 쓸 수 없어요/);
         assert.equal(await page.locator('#pcr-main > section > h2, #ext-introduction h2').count(), 8);
       } else {
         await page.waitForSelector('#pcr-worksheet[data-ready=true]');
         if (['malformed', 'unsupported-answer'].includes(mode)) {
           const before = await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY);
-          assert.match(await page.locator('#save-status').innerText(), /이전 기록을 읽을 수 없습니다/);
+          assert.match(await page.locator('#save-status').innerText(), /이전 기록을 읽지 못했어요/);
           await page.locator('#first-placement').fill('현재 입력은 계속 작성 가능');
           assert.equal(await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY), before);
         }
-        if (mode === 'quota') { await page.locator('#first-placement').fill('저장 공간 부족 시 내보낼 기록'); assert.match(await page.locator('#save-status').innerText(), /공간이 부족/); }
+        if (mode === 'quota') { await page.locator('#first-placement').fill('저장 공간 부족 시 내보낼 기록'); assert.match(await page.locator('#save-status').innerText(), /자동으로 저장하지 못했어요/); }
         if (mode === 'invalid-coordinates') { assert.match(await page.locator('#analysis-status').innerText(), /좌표/); assert.equal(await page.locator('#primer-f').inputValue(), 'ACGT'); }
         if (mode === 'partial-rna') {
           await page.locator('#rna-extension > summary').click(); assert.equal(await page.locator('#rna-strategy-answer').inputValue(), '부분 기록 유지');

@@ -175,7 +175,7 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
   check(await staticPage.locator('#evidence-identity').isVisible(), 'no-JS synthesis question'); await nojs.close();
   const failure = await browser.newContext(), offline = await failure.newPage();
   await offline.route('**/pcr-primer-fixture.json', route => route.abort()); await offline.goto(url);
-  await offline.waitForFunction(() => document.querySelector('#analysis-status').textContent.includes('로딩 실패'));
+  await offline.waitForFunction(() => document.querySelector('#analysis-status').textContent.includes('학습 자료를 열지 못했어요'));
   await offline.locator('#evidence-case-2').click(); await offline.locator('#evidence-lane-ntc').click();
   check(await offline.locator('#evidence-lane-ntc .pcr-gel-band').count() === 1, 'fixture failure leaves fixed cases usable');
   await offline.locator('#evidence-case-2-uncertainty').fill('자료 로딩 실패에도 관찰을 기록');

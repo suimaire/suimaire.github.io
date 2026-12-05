@@ -13,7 +13,7 @@ import { initializeRna } from './pcr-rna-view.mjs';
 
 const root = document.querySelector('#pcr-worksheet');
 if (root) initialize().catch(error => {
-  root.querySelector('#save-status').textContent = `도구를 시작하지 못했습니다: ${error.message} 기본 문항을 읽고 브라우저 인쇄를 이용하세요.`;
+  root.querySelector('#save-status').textContent = `학습 도구를 열지 못했어요. 브라우저에서 학습지를 인쇄해 답을 적어 주세요.`;
 });
 async function initialize() {
   const $ = id => root.querySelector(`#${id}`);
@@ -35,21 +35,21 @@ async function initialize() {
       try { await action(); } catch (error) { status('analysis-status', error.message, true); }
     });
   }
-  function ready() { if (!fixture) throw new Error('교육 데이터를 불러오지 못했습니다. 연결을 확인한 뒤 새로고침하세요. 작성 기록은 내보낼 수 있습니다.'); }
+  function ready() { if (!fixture) throw new Error('자료를 열지 못했어요. 기록 파일을 저장한 뒤 인터넷 연결을 확인하고 새로고침해 주세요.'); }
   function save() {
     state.updatedAt = new Date().toISOString();
     renderFinal();
     if (storageCorrupt) return;
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); status('save-status', '이 브라우저에 자동 저장됨'); }
-    catch { status('save-status', '브라우저 저장이 차단되었거나 공간이 부족합니다. 현재 기록은 자동 저장되지 않습니다. 기록 내보내기로 보관하세요.', true); }
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); status('save-status', '이 브라우저에 자동 저장했어요.'); }
+    catch { status('save-status', '자동으로 저장하지 못했어요. 창을 닫기 전에 ‘기록’에서 ‘기록 파일 저장’을 눌러 주세요.', true); }
   }
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) state = parseRecord(raw, keys);
-    status('save-status', raw ? '이 브라우저의 이전 기록을 복원했습니다.' : '입력하면 이 브라우저에 자동 저장합니다.');
+    status('save-status', raw ? '이전에 쓴 답을 불러왔어요. 이어서 풀어 보세요.' : '답을 쓰면 이 브라우저에 자동 저장해요.');
   } catch (error) {
     storageCorrupt = true;
-    status('save-status', `이전 기록을 읽을 수 없습니다: ${error.message} 기존 저장값을 덮어쓰지 않습니다. 현재 작업은 기록 내보내기로 보관하세요.`, true);
+    status('save-status', `이전 기록을 읽지 못했어요. 기존 기록을 보호하려고 자동 저장을 멈췄어요. 새로 쓴 답은 ‘기록 파일 저장’으로 보관해 주세요.`, true);
   }
   const intro = initializeIntro(root, () => state, save);
   const rna = initializeRna(root, () => state, save);
@@ -161,13 +161,13 @@ async function initialize() {
       if (file.size > MAX_IMPORT_BYTES) throw new Error('가져올 JSON은 1 MB 이하여야 합니다.');
       const imported = parseRecord(await file.text(), keys);
       for (const f of fields.filter(f => f.tagName === 'SELECT')) if (imported.answers[f.id] !== undefined && ![...f.options].some(o => o.value === imported.answers[f.id])) throw new Error(`${f.id} 선택값이 올바르지 않습니다.`);
-      if (!window.confirm('현재 학습지 기록을 불러온 기록으로 바꿀까요? 보관이 필요하면 먼저 내보내세요.')) return;
+      if (!window.confirm('지금 기록을 파일 속 기록으로 바꿀까요? 지금 기록을 남기려면 취소한 뒤 ‘기록 파일 저장’을 눌러 주세요.')) return;
       state = imported; storageCorrupt = false; reflectState(); save();
-    } catch (error) { status('save-status', `불러오기 실패: ${error.message} 현재 기록은 유지했습니다.`, true); }
+    } catch (error) { status('save-status', `기록 파일을 열지 못했어요. 이 학습지에서 저장한 1 MB 이하의 JSON 파일을 골라 주세요. 지금 기록은 그대로 남아 있어요.`, true); }
     finally { event.target.value = ''; }
   });
   on('reset-record', () => {
-    if (!window.confirm('이 학습지의 답안과 설계 1~3을 모두 초기화할까요? 다른 학습지의 기록은 유지합니다.')) return;
+    if (!window.confirm('이 학습지의 답안과 설계 1~3을 모두 지울까요? 다른 학습지의 기록은 남아요. 지금 기록을 보관하려면 취소하고 파일로 저장해 주세요.')) return;
     try { localStorage.removeItem(STORAGE_KEY); } catch { /* In-memory reset still works with blocked storage. */ }
     state = emptyRecord(); storageCorrupt = false; reflectState();
     $('direction-feedback').textContent = ''; workbench.resetSelection(); save();
@@ -242,5 +242,5 @@ async function initialize() {
     const hashTarget = tocSections.find(section => `#${section.id}` === location.hash);
     if (hashTarget) hashTarget.scrollIntoView();
     scheduleCurrentActivity();
-  } catch (error) { fixture = null; review.render(); evidence.renderPrediction(); status('analysis-status', `교육 데이터 로딩 실패: ${error.message} 답안 기록, JSON과 인쇄는 계속 사용할 수 있습니다.`, true); }
+  } catch (error) { fixture = null; review.render(); evidence.renderPrediction(); status('analysis-status', `학습 자료를 열지 못했어요. 답을 쓰거나 인쇄할 수 있어요. 기록 파일을 저장한 뒤 인터넷 연결을 확인하고 새로고침해 주세요.`, true); }
 }

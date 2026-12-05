@@ -16,10 +16,10 @@ test('no whole-storage clear or unsafe imported HTML rendering', () => {
   assert.doesNotMatch(source, /localStorage\.clear|innerHTML|insertAdjacentHTML|eval\(/);
   assert.doesNotMatch(read('_layouts/pcr-worksheet.html'), /head_custom|page-views|heading-numbers|supabase/i);
 });
-test('dedicated permalink and one automatically numbered portal heading', () => {
+test('dedicated permalink and one C2 portal heading', () => {
   assert.match(read('bioinformatics/pcr-primer-design.html'), /permalink: \/bioinformatics\/pcr-primer-design\//);
   const home = read('index.md');
-  assert.equal((home.match(/<h3><a[^>]+>PCR과 프라이머 디자인<\/a><\/h3>/g) || []).length, 1);
+  assert.equal((home.match(/<h3 class="res__title"><span class="res__code">C2<\/span> <a[^>]+>PCR과 프라이머 디자인<\/a><\/h3>/g) || []).length, 1);
   assert.ok(home.indexOf('>생물정보학 기초</a></h3>') < home.indexOf('>PCR과 프라이머 디자인</a></h3>'));
-  assert.doesNotMatch(home.match(/<li class="portal-resource">\s*<h3><a[^>]+>PCR과 프라이머 디자인[\s\S]*?<\/li>/)[0], /1\.3\.2/);
+  assert.doesNotMatch(home.match(/<li class="res" id="C2">[\s\S]*?<a[^>]+>PCR과 프라이머 디자인[\s\S]*?<\/li>/)[0], /1\.3\.2/);
 });

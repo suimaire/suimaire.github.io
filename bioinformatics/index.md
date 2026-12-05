@@ -12,18 +12,18 @@ has_toc: false
   <header class="course-overview__hero">
     <p class="portal-eyebrow">BIOINFORMATICS / 5-DAY COURSE</p>
     <h1>생물정보학 기초</h1>
-    <p>생명과학의 질문을 데이터와 코드로 탐구합니다. 모든 실습은 기존 Day 1–5 자료에 연결되며, 원래 문서 주소도 그대로 유지됩니다.</p>
+    <p>아래에서 배울 주제를 골라 보세요. 처음이라면 1일 차에서 Google Colab과 Biopython 사용법부터 익혀 보세요.</p>
   </header>
 
   <section class="course-overview__intro" aria-label="강좌 정보">
     <div class="course-overview__fact"><span>도구</span><strong>Google Colab + Biopython</strong></div>
-    <div class="course-overview__fact"><span>수업 구성</span><strong>개념 → 실습 → 생각해보기</strong></div>
+    <div class="course-overview__fact"><span>수업 구성</span><strong>개념 → 실습 → 생각해 보기</strong></div>
     <div class="course-overview__fact"><span>권장 방식</span><strong>하루 한 주제씩 탐구</strong></div>
   </section>
 
   <section aria-labelledby="curriculum-title">
     <p class="portal-eyebrow">CURRICULUM</p>
-    <h2 id="curriculum-title">5일의 탐구 여정</h2>
+    <h2 id="curriculum-title">날짜별 수업 자료</h2>
 
     <div class="lesson-list">
       <a class="lesson-link" href="{{ '/lectures/day1.html' | relative_url }}">

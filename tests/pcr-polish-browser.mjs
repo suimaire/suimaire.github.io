@@ -62,7 +62,7 @@ for(const [engineName,engine] of Object.entries({chromium,webkit})) {
   if(width===1440)for(const [index,record] of records.entries()) {
    // Load both historical browser storage and exported JSON through the real UI.
    await page.evaluate(({record,key})=>localStorage.setItem(key,JSON.stringify(record)),{record,key:STORAGE_KEY});await page.reload();await ready();
-   check(!(await page.locator('#save-status').innerText()).includes('읽을 수 없습니다'),`phase ${index+1} storage accepted`);
+   check(!(await page.locator('#save-status').innerText()).includes('읽지 못했어요'),`phase ${index+1} storage accepted`);
    for(const [key,value] of Object.entries(record.answers)) {
     const field=page.locator(`[data-answer][id="${key}"]`);
     if(await field.count())check(await field.inputValue()===value,`phase ${index+1} answer ${key}`);
